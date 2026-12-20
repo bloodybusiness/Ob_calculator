@@ -1,10 +1,37 @@
 <!doctype html>
 <html lang="ja">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>妊娠週数・分娩予定日計算</title>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>産科計算ツール</title>
 <style>
 :root{color-scheme:light;--ink:#402633;--muted:#795965;--accent:#a33367;--line:#efdae4;--bg:#fff4f8}*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;color:var(--ink);background:var(--bg)}main{max-width:720px;margin:auto;padding:22px 16px 44px}header{display:flex;align-items:center;justify-content:space-between;gap:10px}h1{font-size:clamp(21px,5vw,29px);line-height:1.35;margin:0 0 12px}h2{font-size:17px;margin:0 0 13px}p{margin:8px 0}section{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0}label{display:block;font-size:14px;font-weight:600;margin:10px 0 5px}input,select,button{font:inherit;min-height:44px;border:1px solid #d3a9be;border-radius:9px;background:white;color:var(--ink);padding:8px 12px;max-width:100%}input,select{width:100%;min-width:0}button{cursor:pointer;color:var(--accent);font-weight:600}button:hover{background:#fce4ef}.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.tabs button{padding:8px 4px;font-size:14px}.tabs button[aria-pressed=true]{background:var(--accent);color:white;border-color:var(--accent)}.hero{background:var(--accent);color:white;border:0}.hero small{color:#fff0f7}.hero strong{display:block;font-size:clamp(25px,6vw,36px);line-height:1.3;font-variant-numeric:tabular-nums}.hero .split{border-top:1px solid #ffffff55;margin-top:12px;padding-top:12px}.row{display:flex;gap:8px;align-items:end}.row>*{flex:1;min-width:0}.row button{flex:0 0 auto}.answer{background:#fce7f0;padding:12px 15px;margin:12px 0 0;border-radius:10px;font-size:23px;font-weight:700;color:#8b2757;overflow-wrap:anywhere}.sub,small,footer{font-size:13px;color:var(--muted)}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:7px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:right}tr:last-child td{border-bottom:0}summary{cursor:pointer;font-weight:600}a{color:var(--accent)}[hidden]{display:none!important}footer{margin-top:18px}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #c86998;outline-offset:2px}
+ 
+:root{--ink:#46353e;--muted:#77636d;--accent:#854566;--line:#eadbe2;--bg:#fcf2f6}
+body{background:linear-gradient(150deg,#fdf5f8,#f8edf3);min-height:100vh}
+main{max-width:820px;padding-top:26px}
+header.site-header{display:block;margin-bottom:18px}header.site-header h1{font-size:30px;margin:0;letter-spacing:-.035em}
+.site-header p{margin:4px 0;color:var(--muted);font-size:13px}
+nav.tabs{margin:18px 0 20px;gap:8px;background:#fff8fb;padding:6px;border:1px solid var(--line);border-radius:14px}
+nav.tabs button{border:0;min-height:50px}
+.tabs button[aria-pressed=true]{background:#efdae5;color:#6b3652;border-color:#d4afc4}
+section{border-radius:18px;padding:20px;box-shadow:0 3px 15px #9a61860a}
+.hero,.ratio-card{background:#f1e0e9;color:var(--ink);border:1px solid #e6cddc}
+.hero small{color:#775365}.hero .split{border-color:#d8bacb}
+.hero strong,.ratio-card strong{color:#713c57}
+.answer{background:#f6e8ef;color:#713c57}
+input,select,button{border-color:#d8bcca}button:hover{background:#f9eaf1}
+button:disabled{opacity:.48;cursor:not-allowed}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.section-head h2{margin:0}
+.section-head button{font-size:13px;min-height:38px}
+.result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.metric{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fffafd}
+.metric h3,.chart h3{margin:0 0 6px;font-size:15px}.metric strong,.ratio-card strong{display:block;font-size:30px;font-weight:750;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.metric dl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;font-size:13px;margin:12px 0 0}.metric dt{color:var(--muted)}.metric dd{margin:0;text-align:right}
+.range-badge{background:#e8f1eb;border-radius:7px;padding:5px 8px;font-size:12px;color:#386047;font-weight:700;display:inline-block}.range-badge.outside{background:#f5e3d8;color:#814a30}
+.chart{margin-top:18px}.chart canvas{width:100%;height:240px;display:block}
+.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:12px}.legend span{display:flex;align-items:center;gap:5px}.legend i{display:inline-block;width:15px;height:10px}.band-key{background:#f2dce8}.median-key{border-top:2px solid #a9567b;height:0!important}.dot-key{background:#873b63;border-radius:50%;width:9px!important;height:9px!important}
+.table-scroll{overflow-x:auto}.history{white-space:nowrap;font-size:13px}.history button{min-height:32px;padding:4px 8px;font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+@media(max-width:440px){main{padding:16px 12px 32px}section{padding:15px}.metric{padding:10px}.metric strong{font-size:24px}.metric dl{font-size:12px;gap:3px}.section-head h2{font-size:15px}header.site-header h1{font-size:26px}}
 </style></head>
-<body><main><header><h1>妊娠週数・分娩予定日計算</h1><button id="reset" type="button">リセット</button></header>
+<body><main><header class="site-header"><h1>産科計算ツール</h1><p>妊娠週数・分娩予定日と血管新生関連マーカー</p></header><nav class="tabs" aria-label="計算ツール"><button data-page="dating" aria-pressed="true">妊娠週数・予定日</button><button data-page="lab" aria-pressed="false">sFlt-1 / PlGF</button></nav><div id="dating"><header class="section-head"><h2>妊娠週数・分娩予定日計算</h2><button id="reset" type="button">リセット</button></header>
 <section><h2>計算の基準</h2><div class="tabs" role="group" aria-label="計算基準"><button type="button" data-mode="lmp" aria-pressed="true">最終月経</button><button type="button" data-mode="et" aria-pressed="false">胚移植</button><button type="button" data-mode="p4" aria-pressed="false">黄体ホルモン開始</button><button type="button" data-mode="edd" aria-pressed="false">確定予定日</button></div>
 <label for="base" id="base-label">最終月経開始日</label><input type="date" id="base" min="1900-01-01" max="2199-12-31">
 <div id="embryo-box" hidden><label for="embryo">移植した胚の種類</label><select id="embryo"><option value="3">初期胚（Day 3・2週3日）</option><option value="5" selected>胚盤胞（Day 5・2週5日）</option></select></div><p class="sub" id="hint">規則的な28日周期を前提に計算します。</p></section>
@@ -13,7 +40,36 @@
 <section><h2>妊娠週数 → 日付</h2><div class="row"><div><label for="weeks">週</label><input type="number" inputmode="numeric" id="weeks" min="0" max="45" step="1" value="37"></div><div><label for="days">日</label><select id="days"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div></div><div class="answer" id="date-result" aria-live="polite">—</div></section>
 <section><h2>主要な妊娠週数の日付</h2><table><thead><tr><th scope="col">週数</th><th scope="col" style="text-align:right">日付</th></tr></thead><tbody id="milestones"></tbody></table></section>
 <section><details><summary>計算式・根拠</summary><p>最終月経開始日＋280日＝分娩予定日（28日周期の場合）。</p><p>胚移植日＋266日－胚日齢＝分娩予定日。Day 3は＋263日、Day 5は＋261日。</p><p>ホルモン補充周期で黄体ホルモン補充開始日を2週0日とする場合：開始日＋266日＝分娩予定日。自然周期や採卵後の黄体補充など、開始日が排卵相当日ではない場合には適用しません。移植施設の確定予定日を優先してください。</p><p>妊娠0週0日＝予定日－280日。指定日の経過日数を7で割り、商を週、余りを日とします。</p><p>指定週数の日付＝予定日－280日＋7×週＋日。</p><p><a href="https://publications.smfm.org/publications/239-acog-committee-opinion-700-methods-for-estimating-the/" target="_blank" rel="noopener noreferrer">ACOG Committee Opinion No. 700 (2017)</a></p></details></section>
-<footer>v1.3｜計算補助用試作。診療上の確定予定日がある場合はそれを優先してください。入力情報は保存・送信しません。臨床使用前に施設で検証してください。</footer></main>
+</div><div id="biomarker" hidden>
+<section class="intro"><h2>sFlt-1 / PlGF 評価</h2><p class="sub">Roche Elecsys・血清・単胎妊娠を対象とする参考値比較。SRLの試薬メーカーは施設で確認してください。</p>
+<div class="tabs"><button data-eval="simple" aria-pressed="true">簡易モード</button><button data-eval="detail" aria-pressed="false">詳細モード</button></div><p class="sub" id="model-note"></p>
+</section>
+<section><h2>採血時の妊娠週数</h2>
+<div class="tabs"><button data-ga="manual" aria-pressed="true">週数を入力</button><button data-ga="date" aria-pressed="false">予定日計算と連携</button></div>
+<div id="manual-ga" class="row"><div><label for="lab-week">週</label><input id="lab-week" type="number" min="0" max="45" step="1" inputmode="numeric" placeholder="22"></div><div><label for="lab-day">日</label><select id="lab-day"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div></div>
+<div id="date-ga" hidden><label for="lab-date">採血日</label><input id="lab-date" type="date"><p id="linked-ga" class="answer">—</p><button id="go-dating" type="button">予定日計算を開く</button></div>
+<div class="row"><div><label for="sflt">sFlt-1（pg/mL）</label><input id="sflt" type="number" min="0" step="any" inputmode="decimal" placeholder="1800"></div><div><label for="plgf">PlGF（pg/mL）</label><input id="plgf" type="number" min="0" step="any" inputmode="decimal" placeholder="100"></div></div><p class="sub">定量された正の実測値のみ入力してください（入力上の範囲：0.001〜10億）。「未満」「超」などの値は代入しないでください。</p>
+</section>
+<section id="detail-input" hidden><h2>母体背景（採血時）</h2><p class="sub">Tsiakkasモデルの必要項目をすべて入力してください。経産婦は前回分娩の情報も必要です。</p>
+<div class="row"><div><label for="weight">体重（kg）</label><input id="weight" type="number" min="30" max="250" step="any" inputmode="decimal"></div><div><label for="mage">年齢（歳）</label><input id="mage" type="number" min="12" max="65" step="any" inputmode="decimal"></div></div>
+<label for="origin">原著の集団分類</label><select id="origin"><option value="">選択してください</option><option value="east">東アジア系（日本人など）</option><option value="white">欧州系</option><option value="afro">アフリカ・カリブ系</option><option value="south">南アジア系</option><option value="mixed">混合集団</option></select>
+<div class="row"><div><label for="smoke">妊娠中の喫煙</label><select id="smoke"><option value="">選択</option><option value="0">なし</option><option value="1">あり</option></select></div><div><label for="parity">分娩歴</label><select id="parity"><option value="">選択</option><option value="0">初産婦</option><option value="1">経産婦</option></select></div></div>
+<label for="dm">糖尿病（妊娠前）</label><select id="dm"><option value="">選択</option><option value="none">なし／その他（原著で補正なし）</option><option value="type1">1型糖尿病</option><option value="type2">2型糖尿病・インスリン治療あり</option></select>
+<div id="parous-fields" hidden><label for="interval">前回分娩から今回妊娠成立までの間隔（年）</label><input id="interval" type="number" min="0" max="35" step="any" inputmode="decimal"><div class="row"><div><label for="lastga">前回分娩週数（小数週）</label><input id="lastga" type="number" min="24" max="44" step="any" placeholder="39.43"></div><div><label for="birthz">前回児出生体重 Z-score</label><input id="birthz" type="number" min="-6" max="6" step="any"></div></div><p class="sub">例：39週3日＝39.43週。出生体重Z-scoreは前回児の週数別基準から求めた値。</p></div>
+</section>
+<section class="ratio-card"><div class="section-head"><h2>sFlt-1 / PlGF 比</h2><button id="lab-reset" type="button">入力リセット</button></div><strong id="ratio-value">—</strong><p class="sub">比の短期予測用カットオフと、週数別の参考範囲は別の指標です。本アプリはPEの診断・管理・予後を判定しません。</p></section>
+<section><h2>週数別の評価結果</h2><p id="eval-status" class="sub" role="status"></p><div class="result-grid" id="results"></div><p id="ratio-reference" class="sub"></p><p id="sd-note" class="sub"></p></section>
+<section><h2>妊娠週数別グラフ</h2><p class="sub" id="chart-guide"></p><div class="legend"><span><i class="band-key"></i> P5–P95</span><span><i class="median-key"></i> P50</span><span><i class="dot-key"></i> 測定値</span></div>
+<div class="chart"><h3>sFlt-1（pg/mL）</h3><canvas id="chart-s" role="img" aria-label="sFlt-1 妊娠週数別グラフ"></canvas></div>
+<div class="chart"><h3>PlGF（pg/mL）</h3><canvas id="chart-p" role="img" aria-label="PlGF 妊娠週数別グラフ"></canvas></div>
+<div class="chart"><h3>sFlt-1 / PlGF 比（週数区分別基準）</h3><canvas id="chart-r" role="img" aria-label="比の妊娠週数別グラフ"></canvas></div>
+</section>
+<section><div class="section-head"><h2>経時的な測定値</h2><button id="record" type="button">今回の値を追加</button></div><p class="sub">このページ内のみ保持します。詳細モードの過去値は、各採血時の補正結果を保存します。グラフの詳細基準は現在の入力背景のみです。</p><div class="table-scroll"><table class="history"><thead><tr><th>週数</th><th>sFlt-1</th><th>PlGF</th><th>比</th><th>モード</th><th></th></tr></thead><tbody id="records"></tbody></table></div><div class="actions"><button id="export" type="button">CSV出力</button><button id="clear-records" type="button">履歴を消去</button></div><p id="record-status" class="sub" role="status"></p></section>
+<section><details><summary>計算式・文献・適用範囲</summary>
+<p><b>簡易モード：</b>正常単胎妊娠、Elecsys血清基準（10週以降）。週数区分ごとのP5・中央値・P95をそのまま使用。正確な標準偏差は公表されていないため、便宜的な推定SDを表示します。対数値を使用し、中央値以上はSD推定値＝log10(P95/中央値)÷1.64485、中央値未満はSD推定値＝log10(中央値/P5)÷1.64485。推定SDスコア＝log10(実測値/中央値)÷SD推定値。この近似はP5を−1.645、P95を＋1.645に対応させるものです。P5–P95の外側は未検証の外挿であり、真のZ-score・パーセンタイルではありません。妊娠週数間の補間は行いません。</p><p>出典：Verlohren et al. Hypertension 2014;63:346–352. <a href="https://doi.org/10.1161/HYPERTENSIONAHA.113.01787" target="_blank" rel="noopener">論文</a> ／ <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8117392/" target="_blank" rel="noopener">正常単胎の値を再掲した2021年論文（Table 2, 3）</a> ／ <a href="https://www.pmda.go.jp/PmdaSearch/ivdDetail/ResultDataSetPDF/700025_23100EZX00014000_A_03_02" target="_blank" rel="noopener">国内添付文書</a></p>
+<p><b>詳細モード：</b> Tsiakkas et al. Ultrasound Obstet Gynecol 2015;45:584–590, 591–598. <a href="https://fetalmedicine.org/var/pdf/publications/864.pdf" target="_blank" rel="noopener">sFlt-1</a> ／ <a href="https://fetalmedicine.org/var/material/pe-publications/PLGF.pdf" target="_blank" rel="noopener">PlGF</a>（各Table 2・3）。log10予測中央値の回帰式（PlGFはRoche補正込み）から中央値を求め、Z（SDスコア）＝log10(実測値÷中央値)÷妊娠期別SD。正規分布仮定により推定パーセンタイルを算出。P5/P95＝10^(log10中央値±1.64485×SD)。妊娠11+0–13+6、19+0–24+6、30+0–37+6のみ評価します。中間の未採血期間や範囲外へは外挿しません。比の母体背景補正式・分布は採用せず、簡易基準を別表示します。</p><p>日本人に特化した検証モデルではありません。単胎、測定系、採血週数を確認してください。個々の症例の診断や治療決定に使用する前に施設内で検証が必要です。</p></details></section>
+</div>
+<footer>v2.1｜計算補助・研究用試作。入力情報はブラウザ内のみで処理され、送信・永続保存されません。患者識別情報を入力しないでください。臨床使用前に施設内で検証してください。</footer></main>
 <script>
 const DAY=86400000;
 function parse(s){if(!/^\d{4}-\d{2}-\d{2}$/.test(s||''))return NaN;const x=Date.parse(s+'T00:00:00Z');return Number.isFinite(x)&&new Date(x).toISOString().slice(0,10)===s?x/DAY:NaN;}
@@ -40,4 +96,77 @@ document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',(
 $('set-today').addEventListener('click',()=>{$('target').value=localToday();render();});
 $('reset').addEventListener('click',()=>{$('base').value='';Object.keys(bases).forEach(k=>bases[k]='');$('embryo').value='5';$('target').value=localToday();$('weeks').value='37';$('days').value='0';changeMode('lmp');});
 $('target').value=localToday();render();
+const bands=[
+{from:70,to:105,s:[652,1328,2501],p:[28.8,52.6,122],r:[9.27,24.8,54.6]},
+{from:105,to:140,s:[708,1355,2807],p:[66.2,135,289],r:[3.51,10.5,25.7]},
+{from:140,to:168,s:[572,1299,2997],p:[119,264,605],r:[1.82,4.92,14.6]},
+{from:168,to:203,s:[618,1355,3205],p:[169,465,1117],r:[.945,3.06,10]},
+{from:203,to:238,s:[773,1742,5165],p:[114,471,1297],r:[.941,3.75,33.9]},
+{from:238,to:259,s:[992,2552,7363],p:[78,284,984],r:[1.23,9.03,66.4]},
+{from:259,to:301,s:[1533,3485,9184],p:[54.4,191,862],r:[2.18,19.6,112]}];
+const windows=[[77,98],[133,175],[210,266]],sdS=[.16989,.21433,.19107],sdP=[.17186,.20424,.32978];
+let evalMode='simple',gaMode='manual',page='dating',records=[];
+const n=id=>$(id).value.trim()===''?NaN:Number($(id).value);
+function inputOK(id){return Number.isFinite(n(id))&&$(id).checkValidity()}
+function getGD(){if(gaMode==='date')return age(dueDate(mode,parse($('base').value),Number($('embryo').value)),parse($('lab-date').value));return inputOK('lab-week')?n('lab-week')*7+n('lab-day'):NaN}
+function getBand(g){return bands.find(b=>g>=b.from&&g<b.to)}
+function trimester(g){return windows.findIndex(a=>g>=a[0]&&g<a[1])}
+function getProfile(){const req=['weight','mage'];if($('parity').value==='1')req.push('interval','lastga','birthz');if(!req.every(inputOK)||!['origin','smoke','parity','dm'].every(id=>$(id).value!==''))return null;return {weight:n('weight'),age:n('mage'),origin:$('origin').value,smoke:n('smoke'),parity:n('parity'),dm:$('dm').value,interval:n('interval'),lastga:n('lastga'),birthz:n('birthz')}}
+function detailedRef(g,p){const t=trimester(g);if(t<0||!p)return null;
+ const x=g-77,w=p.weight-69,a=p.age-35;
+ let s=3.12286605747+[0,-.02990915977,-.14054865187][t]+.00198239941*x-.00002661606*x*x+.00000017880*x*x*x-.00319756531*w+.00001166160*w*w+(p.origin==='afro'?.09779318473:0)-.03385670162*p.smoke;
+ let q=1.3192346424+[0,-.0119410235,.0363138987][t]+.01506*x-.00001363*x*x-.0000002336*x*x*x-.0020369614*w+.0020439736*a-.000012455*a*x+({afro:.1894064984,east:.0385488933,south:.0724417799,mixed:.0724771966,white:0}[p.origin])+.1493447902*p.smoke+({type1:-.0634636332,type2:-.0580828726,none:0}[p.dm])+.1864246691;
+ if(p.parity){s+=-.08284560198+.00352677147*p.birthz+.00449701798*p.interval;q+=.0221450947+.0028963991*(p.lastga-40)+.0038233889*p.birthz}
+ const make=(u,d)=>[10**(u-1.64485362695*d),10**u,10**(u+1.64485362695*d)];
+ return {s:make(s,sdS[t]),p:make(q,sdP[t]),sdS:sdS[t],sdP:sdP[t]};
+}
+function cdf(z){const x=Math.abs(z),t=1/(1+.2316419*x);const q=Math.exp(-x*x/2)/Math.sqrt(2*Math.PI)*t*(.319381530+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));return z>=0?1-q:q}
+function fmt(x,dp=2){return Number.isFinite(x)?x.toLocaleString('ja-JP',{maximumFractionDigits:dp}):'—'}
+function pct(z){const v=cdf(z)*100;return v<.1?'<0.1':v>99.9?'>99.9':fmt(v,1)}
+function measure(id){return inputOK(id)&&n(id)>=0.001&&n(id)<=1e9?n(id):NaN}
+function result(v,ref,sd){if(!ref)return null;const mom=v/ref[1],estimated=!Number.isFinite(sd);const scale=estimated?(v>=ref[1]?Math.log10(ref[2]/ref[1]):Math.log10(ref[1]/ref[0]))/1.64485362695:sd;const z=Number.isFinite(v)&&v>0&&scale>0?Math.log10(mom)/scale:NaN;return {ref,mom,z,estimated,classification:!Number.isFinite(v)?'—':v<ref[0]?'P5未満':v>ref[2]?'P95超':'P5–P95内'}}
+function sdLabel(z){return Number.isFinite(z)?(z>0?'+':z<0?'−':'')+Math.abs(z).toFixed(1)+' SD':'—'}
+function current(){const g=getGD(),s=measure('sflt'),p=measure('plgf'),r=s/p,b=getBand(g),profile=getProfile(),d=detailedRef(g,profile),ref=evalMode==='simple'?b:d;return {g,s,p,r,b,profile,d,sr:result(s,ref?.s,evalMode==='detail'?d?.sdS:undefined),pr:result(p,ref?.p,evalMode==='detail'?d?.sdP:undefined),rr:result(r,b?.r),mode:evalMode}}
+function showPage(next){page=next;$('dating').hidden=next!=='dating';$('biomarker').hidden=next!=='lab';document.querySelectorAll('[data-page]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.page===next)));if(next==='lab')renderLab();window.scrollTo({top:0,behavior:'instant'})}
+function showEval(next){evalMode=next;$('detail-input').hidden=next!=='detail';document.querySelectorAll('[data-eval]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.eval===next)));renderLab()}
+function showGa(next){gaMode=next;$('manual-ga').hidden=next!=='manual';$('date-ga').hidden=next!=='date';document.querySelectorAll('[data-ga]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ga===next)));renderLab()}
+function card(title,v,res){const box=document.createElement('article');box.className='metric';const h=document.createElement('h3');h.textContent=title;const val=document.createElement('strong');val.textContent=fmt(v);box.append(h,val);
+ if(res){const tag=document.createElement('p');tag.className='range-badge '+(res.classification==='P5未満'||res.classification==='P95超'?'outside':'');tag.textContent=res.classification;box.append(tag);
+ const dl=document.createElement('dl');for(const [k,x] of [['P5',fmt(res.ref[0])],['中央値',fmt(res.ref[1])],['P95',fmt(res.ref[2])],[res.estimated?'推定SD':'SD（Z-score）',sdLabel(res.z)],...(evalMode==='detail'?[['推定パーセンタイル',Number.isFinite(res.z)?pct(res.z):'—']]:[])]){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=x;dl.append(dt,dd)}box.append(dl)}else{const p=document.createElement('p');p.className='sub';p.textContent='基準値を表示できません';box.append(p)}return box}
+function bandLabel(b){return b.from===259?'37週0日以降':ageLabel(b.from)+'〜'+ageLabel(b.to-1)}
+function renderLab(){if(page!=='lab')return;$('parous-fields').hidden=$('parity').value!=='1';const x=current();$('linked-ga').textContent=ageLabel(x.g);$('ratio-value').textContent=fmt(x.r);
+ $('model-note').textContent=evalMode==='simple'?'正常単胎の週数区分別血清基準（Verlohrenら、Roche）。':'Tsiakkasら（2015）の母体背景補正・研究用推定。';
+ $('eval-status').textContent=!Number.isFinite(x.g)?'採血時の妊娠週数を入力してください。':evalMode==='simple'?!x.b?'簡易基準の範囲外です。':ageLabel(x.g)+'｜参照区分：'+bandLabel(x.b):trimester(x.g)<0?'詳細モデルの採血対象週数外です（11–13、19–24、30–37週）。':!x.profile?'詳細モードの母体背景をすべて入力してください。':ageLabel(x.g)+'｜母体背景補正済み・研究用推定';
+ $('results').replaceChildren(card('sFlt-1',x.s,x.sr),card('PlGF',x.p,x.pr));
+ $('ratio-reference').textContent=x.rr?'比の週数区分別基準（背景補正なし）：P5 '+fmt(x.b.r[0])+' ／ 中央値 '+fmt(x.b.r[1])+' ／ P95 '+fmt(x.b.r[2])+' ・ '+x.rr.classification+' ・ 推定 '+sdLabel(x.rr.z):'比の週数別基準：対象週数を入力してください。';
+ $('sd-note').textContent=evalMode==='simple'?'推定SD：P5・中央値・P95からの対数尺度による近似。P5未満・P95超の値は外挿であり、真のSDではありません。':'SD（Z-score）：原著の妊娠期別標準偏差に基づく研究用推定。比の推定SDは簡易基準による近似です。';
+ $('chart-guide').textContent=evalMode==='simple'?'公表された週数区分別の値を段階状に表示（連続補間なし）。縦軸は対数。履歴と現在値を表示します。':'母体背景による推定曲線（対象週数のみ）。縦軸は対数。詳細曲線には現在の測定値のみ、比には履歴も表示します。';
+ for(const k of ['s','p','r'])drawChart(k,x);
+ $('record').disabled=!(Number.isFinite(x.g)&&x.g>=0&&x.g<301&&Number.isFinite(x.s)&&Number.isFinite(x.p)&&x.sr&&x.pr);renderRecords()}
+function drawChart(key,x){const c=$('chart-'+key),width=Math.max(260,c.clientWidth),height=240,dpr=window.devicePixelRatio||1;c.width=width*dpr;c.height=height*dpr;const ctx=c.getContext('2d');ctx.scale(dpr,dpr);
+ const detailed=evalMode==='detail'&&key!=='r',points=[],sets=[];
+ if(detailed&&x.profile){for(const [a,b] of windows){const segment=[];for(let g=a;g<b;g++)segment.push([g/7,detailedRef(g,x.profile)[key]]);sets.push(segment)}}else if(!detailed){for(const b of bands)sets.push([[b.from/7,b[key]],[Math.min(b.to/7,43),b[key]]])}
+ if(!detailed)records.forEach(row=>{if(row.g>=70&&row.g<301&&Number.isFinite(row[key])&&row[key]>0)points.push([row.g/7,row[key],false])});if(x.g>=70&&x.g<301&&Number.isFinite(x[key])&&x[key]>0)points.push([x.g/7,x[key],true]);
+ let vals=sets.flatMap(a=>a.flatMap(e=>e[1])).concat(points.map(a=>a[1]));if(!vals.length)vals=[1,1000];const lo=Math.floor(Math.log10(Math.min(...vals))),hi=Math.max(lo+1,Math.ceil(Math.log10(Math.max(...vals))));const L=52,R=13,T=13,B=35,W=width-L-R,H=height-T-B;
+ const X=g=>L+(g-10)/33*W,Y=v=>T+(hi-Math.log10(v))/(hi-lo)*H;
+ ctx.clearRect(0,0,width,height);ctx.font='11px sans-serif';ctx.textAlign='right';ctx.fillStyle='#765866';
+ for(let j=lo;j<=hi;j++){const y=Y(10**j);ctx.strokeStyle='#ecdde4';ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(width-R,y);ctx.stroke();ctx.fillText(fmt(10**j,5),L-6,y+4)}
+ ctx.textAlign='center';for(let g=10;g<=42;g+=4){const px=X(g);ctx.strokeStyle='#f1e7ec';ctx.beginPath();ctx.moveTo(px,T);ctx.lineTo(px,T+H);ctx.stroke();ctx.fillText(g,px,T+H+16)}ctx.fillText('妊娠週数',L+W/2,height-3);
+ ctx.save();ctx.beginPath();ctx.rect(L,T,W,H);ctx.clip();
+ for(const seg of sets){ctx.fillStyle='#f2dce8';ctx.beginPath();seg.forEach(([g,r],i)=>i?ctx.lineTo(X(g),Y(r[2])):ctx.moveTo(X(g),Y(r[2])));[...seg].reverse().forEach(([g,r])=>ctx.lineTo(X(g),Y(r[0])));ctx.closePath();ctx.fill();
+ for(let k=0;k<3;k++){ctx.strokeStyle=k===1?'#a9567b':'#cc9ab2';ctx.lineWidth=k===1?2:1;ctx.beginPath();seg.forEach(([g,r],i)=>i?ctx.lineTo(X(g),Y(r[k])):ctx.moveTo(X(g),Y(r[k])));ctx.stroke()}}
+ for(const [g,v,live] of points){ctx.beginPath();ctx.arc(X(g),Y(v),live?5:4,0,Math.PI*2);ctx.fillStyle=live?'#873b63':'#c483a2';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1;ctx.stroke()}ctx.restore();
+ if(detailed&&!x.profile){ctx.textAlign='center';ctx.fillStyle='#765866';ctx.fillText('母体背景を入力すると曲線を表示します',L+W/2,T+H/2)}}
+function renderRecords(){const rows=records.map((x,i)=>{const tr=document.createElement('tr');for(const v of [ageLabel(x.g),fmt(x.s),fmt(x.p),fmt(x.r),x.mode==='simple'?'簡易':'詳細']){const td=document.createElement('td');td.textContent=v;tr.append(td)}const td=document.createElement('td'),b=document.createElement('button');b.textContent='削除';b.setAttribute('aria-label',ageLabel(x.g)+'の測定値を削除');b.addEventListener('click',()=>{records.splice(i,1);renderLab()});td.append(b);tr.append(td);return tr});$('records').replaceChildren(...rows);$('export').disabled=!records.length;$('clear-records').disabled=!records.length}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.querySelectorAll('[data-eval]').forEach(b=>b.addEventListener('click',()=>showEval(b.dataset.eval)));
+document.querySelectorAll('[data-ga]').forEach(b=>b.addEventListener('click',()=>showGa(b.dataset.ga)));
+$('go-dating').addEventListener('click',()=>showPage('dating'));
+$('biomarker').querySelectorAll('input,select').forEach(b=>b.addEventListener('input',renderLab));
+$('lab-date').value=localToday();
+$('lab-reset').addEventListener('click',()=>{for(const id of ['lab-week','sflt','plgf','weight','mage','interval','lastga','birthz','origin','smoke','parity','dm'])$(id).value='';$('lab-day').value='0';$('lab-date').value=localToday();showGa('manual');showEval('simple');$('record-status').textContent='入力をリセットしました（履歴は保持）。'});
+$('record').addEventListener('click',()=>{const x=current();if($('record').disabled)return;records.push(x);records.sort((a,b)=>a.g-b.g);$('record-status').textContent='測定値を追加しました。';renderLab()});
+$('clear-records').addEventListener('click',()=>{if(confirm('このページの測定履歴をすべて消去しますか？')){records=[];$('record-status').textContent='履歴を消去しました。';renderLab()}});
+$('export').addEventListener('click',()=>{const clean=v=>Number.isFinite(v)?String(v):'';const lines=[['GA_days','GA_weeks','GA_day','sFlt1_pg_mL','PlGF_pg_mL','ratio','model','sFlt1_SD_score','PlGF_SD_score','SD_method','ratio_SD_estimated_unadjusted'].join(',')];for(const x of records)lines.push([x.g,Math.floor(x.g/7),x.g%7,x.s,x.p,x.r,x.mode,clean(x.sr?.z),clean(x.pr?.z),x.mode==='simple'?'quantile_log_approximation':'published_log_SD',clean(x.rr?.z)].join(','));const url=URL.createObjectURL(new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='angiogenic_markers.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+window.addEventListener('resize',()=>{if(page==='lab')renderLab()});
 </script></body></html>
