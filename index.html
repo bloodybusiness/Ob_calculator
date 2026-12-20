@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>妊娠週数・分娩予定日計算</title>
+<style>
+:root{color-scheme:light;--ink:#402633;--muted:#795965;--accent:#a33367;--line:#efdae4;--bg:#fff4f8}*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;color:var(--ink);background:var(--bg)}main{max-width:720px;margin:auto;padding:22px 16px 44px}header{display:flex;align-items:center;justify-content:space-between;gap:10px}h1{font-size:clamp(21px,5vw,29px);line-height:1.35;margin:0 0 12px}h2{font-size:17px;margin:0 0 13px}p{margin:8px 0}section{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0}label{display:block;font-size:14px;font-weight:600;margin:10px 0 5px}input,select,button{font:inherit;min-height:44px;border:1px solid #d3a9be;border-radius:9px;background:white;color:var(--ink);padding:8px 12px;max-width:100%}input,select{width:100%;min-width:0}button{cursor:pointer;color:var(--accent);font-weight:600}button:hover{background:#fce4ef}.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.tabs button{padding:8px 4px;font-size:14px}.tabs button[aria-pressed=true]{background:var(--accent);color:white;border-color:var(--accent)}.hero{background:var(--accent);color:white;border:0}.hero small{color:#fff0f7}.hero strong{display:block;font-size:clamp(25px,6vw,36px);line-height:1.3;font-variant-numeric:tabular-nums}.hero .split{border-top:1px solid #ffffff55;margin-top:12px;padding-top:12px}.row{display:flex;gap:8px;align-items:end}.row>*{flex:1;min-width:0}.row button{flex:0 0 auto}.answer{background:#fce7f0;padding:12px 15px;margin:12px 0 0;border-radius:10px;font-size:23px;font-weight:700;color:#8b2757;overflow-wrap:anywhere}.sub,small,footer{font-size:13px;color:var(--muted)}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:7px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:right}tr:last-child td{border-bottom:0}summary{cursor:pointer;font-weight:600}a{color:var(--accent)}[hidden]{display:none!important}footer{margin-top:18px}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #c86998;outline-offset:2px}
+</style></head>
+<body><main><header><h1>妊娠週数・分娩予定日計算</h1><button id="reset" type="button">リセット</button></header>
+<section><h2>計算の基準</h2><div class="tabs" role="group" aria-label="計算基準"><button type="button" data-mode="lmp" aria-pressed="true">最終月経</button><button type="button" data-mode="et" aria-pressed="false">胚移植</button><button type="button" data-mode="p4" aria-pressed="false">黄体ホルモン開始</button><button type="button" data-mode="edd" aria-pressed="false">確定予定日</button></div>
+<label for="base" id="base-label">最終月経開始日</label><input type="date" id="base" min="1900-01-01" max="2199-12-31">
+<div id="embryo-box" hidden><label for="embryo">移植した胚の種類</label><select id="embryo"><option value="3">初期胚（Day 3・2週3日）</option><option value="5" selected>胚盤胞（Day 5・2週5日）</option></select></div><p class="sub" id="hint">規則的な28日周期を前提に計算します。</p></section>
+<section class="hero" aria-live="polite"><small>分娩予定日（40週0日）</small><strong id="due">—</strong><div class="split"><small id="today-label">今日の妊娠週数</small><strong id="today-age">—</strong></div></section>
+<section><h2>指定日 → 妊娠週数</h2><div class="row"><div><label for="target">確認したい日付</label><input id="target" type="date" min="1900-01-01" max="2199-12-31"></div><button id="set-today" type="button">今日</button></div><div class="answer" aria-live="polite" id="age-result">—</div></section>
+<section><h2>妊娠週数 → 日付</h2><div class="row"><div><label for="weeks">週</label><input type="number" inputmode="numeric" id="weeks" min="0" max="45" step="1" value="37"></div><div><label for="days">日</label><select id="days"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div></div><div class="answer" id="date-result" aria-live="polite">—</div></section>
+<section><h2>主要な妊娠週数の日付</h2><table><thead><tr><th scope="col">週数</th><th scope="col" style="text-align:right">日付</th></tr></thead><tbody id="milestones"></tbody></table></section>
+<section><details><summary>計算式・根拠</summary><p>最終月経開始日＋280日＝分娩予定日（28日周期の場合）。</p><p>胚移植日＋266日－胚日齢＝分娩予定日。Day 3は＋263日、Day 5は＋261日。</p><p>ホルモン補充周期で黄体ホルモン補充開始日を2週0日とする場合：開始日＋266日＝分娩予定日。自然周期や採卵後の黄体補充など、開始日が排卵相当日ではない場合には適用しません。移植施設の確定予定日を優先してください。</p><p>妊娠0週0日＝予定日－280日。指定日の経過日数を7で割り、商を週、余りを日とします。</p><p>指定週数の日付＝予定日－280日＋7×週＋日。</p><p><a href="https://publications.smfm.org/publications/239-acog-committee-opinion-700-methods-for-estimating-the/" target="_blank" rel="noopener noreferrer">ACOG Committee Opinion No. 700 (2017)</a></p></details></section>
+<footer>v1.3｜計算補助用試作。診療上の確定予定日がある場合はそれを優先してください。入力情報は保存・送信しません。臨床使用前に施設で検証してください。</footer></main>
+<script>
+const DAY=86400000;
+function parse(s){if(!/^\d{4}-\d{2}-\d{2}$/.test(s||''))return NaN;const x=Date.parse(s+'T00:00:00Z');return Number.isFinite(x)&&new Date(x).toISOString().slice(0,10)===s?x/DAY:NaN;}
+function iso(n){return Number.isFinite(n)?new Date(n*DAY).toISOString().slice(0,10):'';}
+function dueDate(mode,b,embryo){return b+(mode==='lmp'?280:mode==='et'?266-embryo:mode==='p4'?266:0);}
+function age(due,target){return target-due+280;}
+function dateAt(due,w,d){return due-280+w*7+d;}
+function ageLabel(n){return !Number.isFinite(n)?'—':n<0?'妊娠0週0日より前（'+(-n)+'日前）':Math.floor(n/7)+'週'+n%7+'日';}
+function pretty(n){if(!Number.isFinite(n))return '—';const d=new Date(n*DAY);return d.getUTCFullYear()+'年'+(d.getUTCMonth()+1)+'月'+d.getUTCDate()+'日（'+'日月火水木金土'[d.getUTCDay()]+'）';}
+function localToday(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+const $=id=>document.getElementById(id);let mode='lmp';const bases={lmp:'',et:'',p4:'',edd:''};const milestones=[4,8,12,16,20,24,28,30,32,34,35,36,37,38,39,40,41,42];
+function render(){
+ const b=parse($('base').value),embryo=Number($('embryo').value),due=dueDate(mode,b,embryo),today=parse(localToday());
+ $('hint').textContent={lmp:'最終月経開始日＝0週0日（規則的な28日周期を前提）。',et:'移植日＝'+ageLabel(14+embryo)+'。胚の日齢に基づいて計算します。',p4:'補充開始日＝2週0日。ホルモン補充周期で開始日が排卵相当日の場合に使用してください。',edd:'確定した分娩予定日＝40週0日。'}[mode];
+ $('due').textContent=pretty(due);$('today-label').textContent='今日の妊娠週数（'+localToday()+'）';$('today-age').textContent=ageLabel(age(due,today));
+ $('age-result').textContent=ageLabel(age(due,parse($('target').value)));
+ const w=Number($('weeks').value),d=Number($('days').value);
+ $('date-result').textContent=$('weeks').value!==''&&Number.isInteger(w)&&w>=0&&w<=45?pretty(dateAt(due,w,d)):'週数は0〜45の整数を入力してください';
+ $('milestones').replaceChildren(...milestones.map(w=>{const tr=document.createElement('tr'),a=document.createElement('td'),b=document.createElement('td');a.textContent=w+'週0日';b.textContent=pretty(dateAt(due,w,0));tr.append(a,b);return tr;}));
+}
+function changeMode(next){bases[mode]=$('base').value;mode=next;$('base').value=bases[mode];document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));$('base-label').textContent={lmp:'最終月経開始日',et:'胚移植日',p4:'黄体ホルモン補充開始日',edd:'確定した分娩予定日'}[mode];$('embryo-box').hidden=mode!=='et';render();}
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>changeMode(b.dataset.mode)));
+['base','embryo','target','weeks','days'].forEach(id=>$(id).addEventListener('input',render));
+$('set-today').addEventListener('click',()=>{$('target').value=localToday();render();});
+$('reset').addEventListener('click',()=>{$('base').value='';Object.keys(bases).forEach(k=>bases[k]='');$('embryo').value='5';$('target').value=localToday();$('weeks').value='37';$('days').value='0';changeMode('lmp');});
+$('target').value=localToday();render();
+</script></body></html>
